@@ -1,0 +1,6 @@
+aiogram>=3.7.0,<4.0.0
+aiosqlite>=0.20.0
+gspread>=6.1.0
+apscheduler>=3.10.0
+python-dotenv>=1.0.0
+oauth2client>=4.1.3

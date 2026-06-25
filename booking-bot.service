@@ -1,0 +1,27 @@
+[Unit]
+Description=Telegram Booking Bot — запись на услуги
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www
+Group=www-data
+WorkingDirectory=/opt/booking-bot
+Environment="PATH=/opt/booking-bot/venv/bin:/usr/local/bin:/usr/bin:/bin"
+ExecStart=/opt/booking-bot/venv/bin/python main.py
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/booking-bot/bot.log
+StandardError=append:/opt/booking-bot/bot_error.log
+
+# Защита
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/booking-bot
+
+[Install]
+WantedBy=multi-user.target
